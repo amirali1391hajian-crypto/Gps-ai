@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#172554">
+<title>محاسبه‌گر هوشمند رنگ دیوار</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#dbeafe;--ink:#172033;--muted:#64748b;--bg:#f1f5f9;--white:#fff;--line:#e2e8f0;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:#fff;padding:25px 18px 34px;border-radius:0 0 28px 28px}
+.top{max-width:760px;margin:auto}.brand{font-size:13px;opacity:.8}.title{font-size:24px;font-weight:800;margin:12px 0 7px}.desc{font-size:13px;line-height:1.9;opacity:.88}
+main{max-width:760px;margin:-16px auto 30px;padding:0 14px}
+.panel{background:#fff;border-radius:20px;padding:19px;margin-bottom:14px;box-shadow:0 8px 25px #0f172a0b}
+.panel h2{font-size:17px;margin:0 0 16px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.field{min-width:0}.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--muted);line-height:1.8;margin-top:6px}
+button{font:inherit;border:0;cursor:pointer;border-radius:13px;min-height:47px;padding:0 15px;font-weight:700}
+.calculate{width:100%;background:var(--blue);color:#fff;margin-top:17px;box-shadow:0 7px 16px #2563eb35}
+.calculate:active,.action:active{transform:scale(.985)}
+.secondary{background:#eff6ff;color:#1d4ed8}
+.results{display:none}.results.show{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero-result{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border-radius:17px;padding:18px;margin-bottom:12px}
+.hero-result span{font-size:13px;opacity:.85}.hero-result strong{display:block;font-size:34px;margin:8px 0}.hero-result small{opacity:.85}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px}.stat span{font-size:12px;color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:19px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.note{font-size:11px;color:var(--muted);line-height:1.9;margin:14px 2px 0}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:8px 0 24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.field-grid{gap:10px}.panel{padding:16px}.title{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand">ابزار محاسباتی ساختمان</div>
+<div class="title">🎨 محاسبه‌گر هوشمند رنگ دیوار</div>
+<div class="desc">ابعاد دیوارها را وارد کن؛ مقدار تقریبی رنگ موردنیاز و وزن آن را در چند ثانیه ببین.</div>
+</div></header>
+<main>
+<section class="panel">
+<h2>📐 مشخصات دیوارها</h2>
+<div class="field-grid">
+<div class="field"><label for="length">طول هر دیوار (متر)</label><input id="length" type="number" inputmode="decimal" min="0.1" step="0.1" value="5"></div>
+<div class="field"><label for="height">ارتفاع دیوار (متر)</label><input id="height" type="number" inputmode="decimal" min="0.1" step="0.1" value="3"></div>
+<div class="field"><label for="count">تعداد دیوارها</label><input id="count" type="number" inputmode="numeric" min="1" step="1" value="4"></div>
+<div class="field"><label for="coats">تعداد دست رنگ</label><select id="coats"><option value="1">۱ دست</option><option value="2" selected>۲ دست</option><option value="3">۳ دست</option><option value="4">۴ دست</option></select></div>
+<div class="field full"><label for="coverage">میزان پوشش‌دهی رنگ</label><select id="coverage"><option value="12">زیاد — ۱۲ مترمربع با هر لیتر</option><option value="10">خوب — ۱۰ مترمربع با هر لیتر</option><option value="8" selected>معمولی — ۸ مترمربع با هر لیتر</option><option value="6">جذب بالا — ۶ مترمربع با هر لیتر</option></select><div class="hint">اگر دیوار زبر یا بسیار جاذب است، پوشش‌دهی کمتر را انتخاب کن.</div></div>
+</div>
+<button class="calculate" id="calc">محاسبه مقدار رنگ</button>
+</section>
+<section class="panel results" id="results" aria-live="polite">
+<h2>📊 نتیجه محاسبه</h2>
+<div class="hero-result"><span>مقدار تقریبی رنگ موردنیاز</span><strong id="liters">۰ لیتر</strong><small>پیشنهاد خرید با حدود ۱۰٪ حاشیه اطمینان: <b id="withExtra">۰ لیتر</b></small></div>
+<div class="stats">
+<div class="stat"><span>مساحت کل دیوارها</span><strong id="area">۰ m²</strong></div>
+<div class="stat"><span>مساحت با احتساب دست‌ها</span><strong id="paintArea">۰ m²</strong></div>
+<div class="stat"><span>وزن تقریبی رنگ</span><strong id="kg">۰ کیلوگرم</strong></div>
+<div class="stat"><span>پوشش انتخاب‌شده</span><strong id="coverageOut">۰ m²/L</strong></div>
+</div>
+<div class="actions">
+<button class="secondary action" id="copy">📋 کپی گزارش</button>
+<button class="secondary action" id="share">↗ اشتراک‌گذاری</button>
+</div>
+<p class="note">این نتیجه تخمینی است و برای خرید نهایی باید اطلاعات روی قوطی رنگ را هم بررسی کنی. محاسبه وزن با فرض تقریبی ۱٫۳ کیلوگرم برای هر لیتر انجام می‌شود. در این نسخه مساحت در و پنجره از مساحت دیوار کم نمی‌شود.</p>
+</section>
+<footer>محاسبه‌گر رنگ دیوار · قابل اجرا به‌صورت آفلاین در مرورگر</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let report='';
+function fmt(n){return n.toLocaleString('fa-IR',{maximumFractionDigits:2});}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100);}
+function calculate(){
+ const length=Number($('length').value),height=Number($('height').value),count=Number($('count').value),coats=Number($('coats').value),coverage=Number($('coverage').value);
+ if(![length,height,count].every(Number.isFinite)||length<=0||height<=0||count<=0||!Number.isInteger(count)){notify('لطفاً اندازه‌ها و تعداد دیوارها را درست وارد کن.');return;}
+ const area=length*height*count,paintArea=area*coats,liters=paintArea/coverage,extra=liters*1.1,kg=liters*1.3;
+ $('liters').textContent=fmt(liters)+' لیتر';$('withExtra').textContent=fmt(extra)+' لیتر';
+ $('area').textContent=fmt(area)+' m²';$('paintArea').textContent=fmt(paintArea)+' m²';$('kg').textContent=fmt(kg)+' کیلوگرم';$('coverageOut').textContent=fmt(coverage)+' m²/L';
+ report=`گزارش محاسبه رنگ دیوار\nطول هر دیوار: ${fmt(length)} متر\nارتفاع: ${fmt(height)} متر\nتعداد دیوارها: ${fmt(count)}\nتعداد دست رنگ: ${fmt(coats)}\nمساحت کل: ${fmt(area)} مترمربع\nمساحت با احتساب دست‌ها: ${fmt(paintArea)} مترمربع\nرنگ موردنیاز: ${fmt(liters)} لیتر\nمقدار پیشنهادی با ۱۰٪ اضافه: ${fmt(extra)} لیتر\nوزن تقریبی: ${fmt(kg)} کیلوگرم`;
+ $('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('calc').addEventListener('click',calculate);
+$('copy').addEventListener('click',async()=>{if(!report)return;try{await navigator.clipboard.writeText(report);notify('گزارش کپی شد.');}catch(e){notify('امکان کپی خودکار وجود ندارد.');}});
+$('share').addEventListener('click',async()=>{if(!report)return;if(navigator.share){try{await navigator.share({title:'گزارش رنگ دیوار',text:report});}catch(e){}}else{try{await navigator.clipboard.writeText(report);notify('گزارش کپی شد تا ارسالش کنی.');}catch(e){notify('اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.');}}});
+</script>
+</body>
+</html>
