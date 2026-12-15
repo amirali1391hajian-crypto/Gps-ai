@@ -1,94 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#172554">
-<title>محاسبه‌گر هوشمند رنگ دیوار</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>شناساگر شماره و درخواست موقعیت</title>
 <style>
-:root{--navy:#172554;--blue:#2563eb;--sky:#dbeafe;--ink:#172033;--muted:#64748b;--bg:#f1f5f9;--white:#fff;--line:#e2e8f0;--green:#15803d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,#172554,#1d4ed8);color:#fff;padding:25px 18px 34px;border-radius:0 0 28px 28px}
-.top{max-width:760px;margin:auto}.brand{font-size:13px;opacity:.8}.title{font-size:24px;font-weight:800;margin:12px 0 7px}.desc{font-size:13px;line-height:1.9;opacity:.88}
-main{max-width:760px;margin:-16px auto 30px;padding:0 14px}
-.panel{background:#fff;border-radius:20px;padding:19px;margin-bottom:14px;box-shadow:0 8px 25px #0f172a0b}
-.panel h2{font-size:17px;margin:0 0 16px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
-input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
-.field{min-width:0}.full{grid-column:1/-1}
-.hint{font-size:11px;color:var(--muted);line-height:1.8;margin-top:6px}
-button{font:inherit;border:0;cursor:pointer;border-radius:13px;min-height:47px;padding:0 15px;font-weight:700}
-.calculate{width:100%;background:var(--blue);color:#fff;margin-top:17px;box-shadow:0 7px 16px #2563eb35}
-.calculate:active,.action:active{transform:scale(.985)}
-.secondary{background:#eff6ff;color:#1d4ed8}
-.results{display:none}.results.show{display:block;animation:up .25s ease}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero-result{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border-radius:17px;padding:18px;margin-bottom:12px}
-.hero-result span{font-size:13px;opacity:.85}.hero-result strong{display:block;font-size:34px;margin:8px 0}.hero-result small{opacity:.85}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:14px}.stat span{font-size:12px;color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:19px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.note{font-size:11px;color:var(--muted);line-height:1.9;margin:14px 2px 0}
-footer{text-align:center;color:#94a3b8;font-size:11px;padding:8px 0 24px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:420px){.field-grid{gap:10px}.panel{padding:16px}.title{font-size:21px}}
-</style>
-</head>
-<body>
-<header><div class="top">
-<div class="brand">ابزار محاسباتی ساختمان</div>
-<div class="title">🎨 محاسبه‌گر هوشمند رنگ دیوار</div>
-<div class="desc">ابعاد دیوارها را وارد کن؛ مقدار تقریبی رنگ موردنیاز و وزن آن را در چند ثانیه ببین.</div>
-</div></header>
-<main>
-<section class="panel">
-<h2>📐 مشخصات دیوارها</h2>
-<div class="field-grid">
-<div class="field"><label for="length">طول هر دیوار (متر)</label><input id="length" type="number" inputmode="decimal" min="0.1" step="0.1" value="5"></div>
-<div class="field"><label for="height">ارتفاع دیوار (متر)</label><input id="height" type="number" inputmode="decimal" min="0.1" step="0.1" value="3"></div>
-<div class="field"><label for="count">تعداد دیوارها</label><input id="count" type="number" inputmode="numeric" min="1" step="1" value="4"></div>
-<div class="field"><label for="coats">تعداد دست رنگ</label><select id="coats"><option value="1">۱ دست</option><option value="2" selected>۲ دست</option><option value="3">۳ دست</option><option value="4">۴ دست</option></select></div>
-<div class="field full"><label for="coverage">میزان پوشش‌دهی رنگ</label><select id="coverage"><option value="12">زیاد — ۱۲ مترمربع با هر لیتر</option><option value="10">خوب — ۱۰ مترمربع با هر لیتر</option><option value="8" selected>معمولی — ۸ مترمربع با هر لیتر</option><option value="6">جذب بالا — ۶ مترمربع با هر لیتر</option></select><div class="hint">اگر دیوار زبر یا بسیار جاذب است، پوشش‌دهی کمتر را انتخاب کن.</div></div>
-</div>
-<button class="calculate" id="calc">محاسبه مقدار رنگ</button>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:linear-gradient(145deg,#0c1728,#152b3b);font-family:Tahoma,Arial,sans-serif;color:#eef5ff}
+main{max-width:580px;margin:24px auto}.head{text-align:center;margin-bottom:20px}.head .ico{font-size:42px}.head h1{font-size:22px;margin:8px 0}.head p{color:#a9bdcf;font-size:12px;line-height:1.9}
+.card{background:#142338;border:1px solid #2c425c;border-radius:19px;padding:18px;margin:13px 0;box-shadow:0 12px 28px #0003}
+.tabs{display:flex;gap:8px;margin-bottom:15px}.tab{flex:1;background:#1c3048;color:#dce9f7;border:1px solid #354d68;padding:12px 7px;border-radius:11px;font: bold 13px Tahoma}.tab.active{background:#17473e;border-color:#48d6ac;color:#baffdf}
+label{display:block;font-size:13px;color:#c7d7e8;margin:12px 0 7px}input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a536e;background:#0c1929;color:#fff;font:15px Tahoma;direction:ltr;text-align:left;outline:none}input:focus{border-color:#48d6ac}
+button,.action{display:block;width:100%;padding:14px;border:0;border-radius:12px;margin-top:12px;background:#48d6ac;color:#06261e;font:bold 14px Tahoma;text-align:center;text-decoration:none;cursor:pointer}.secondary{background:#2a405c;color:#f0f6ff}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{padding:12px;background:#0d1b2c;border:1px solid #2a4058;border-radius:12px;min-width:0}.item span{display:block;color:#91a9bf;font-size:11px;margin-bottom:7px}.item b{font-size:13px;overflow-wrap:anywhere}
+.note{font-size:12px;line-height:1.9;color:#a9bdcf;margin:12px 2px 0}.status{font-size:13px;line-height:1.9;color:#dce9f7;overflow-wrap:anywhere}.tag{display:inline-block;background:#153e38;color:#9df2d6;border-radius:20px;padding:5px 9px;font-size:11px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header class="head"><div class="ico">📱📍</div><h1>شناساگر شماره و درخواست موقعیت</h1><p>اطلاعات عمومی شماره را بررسی کن یا با پیامک، درخواست اشتراک موقعیت بفرست.</p></header>
+<section class="card">
+<div class="tabs"><button class="tab active" id="infoTab">اطلاعات شماره</button><button class="tab" id="requestTab">درخواست پیامکی</button><button class="tab" id="shareTab">پاسخ به درخواست</button></div>
+<section id="infoPanel">
+<label for="phone">شماره تلفن</label><input id="phone" inputmode="tel" placeholder="مثلاً 09123456789">
+<button id="check">بررسی شماره</button><div id="infoResult" class="grid" style="margin-top:12px"></div>
+<p class="note">اپراتور از روی پیش‌شماره فقط تخمین زده می‌شود؛ ترابرد شماره می‌تواند نتیجه را تغییر دهد.</p>
 </section>
-<section class="panel results" id="results" aria-live="polite">
-<h2>📊 نتیجه محاسبه</h2>
-<div class="hero-result"><span>مقدار تقریبی رنگ موردنیاز</span><strong id="liters">۰ لیتر</strong><small>پیشنهاد خرید با حدود ۱۰٪ حاشیه اطمینان: <b id="withExtra">۰ لیتر</b></small></div>
-<div class="stats">
-<div class="stat"><span>مساحت کل دیوارها</span><strong id="area">۰ m²</strong></div>
-<div class="stat"><span>مساحت با احتساب دست‌ها</span><strong id="paintArea">۰ m²</strong></div>
-<div class="stat"><span>وزن تقریبی رنگ</span><strong id="kg">۰ کیلوگرم</strong></div>
-<div class="stat"><span>پوشش انتخاب‌شده</span><strong id="coverageOut">۰ m²/L</strong></div>
-</div>
-<div class="actions">
-<button class="secondary action" id="copy">📋 کپی گزارش</button>
-<button class="secondary action" id="share">↗ اشتراک‌گذاری</button>
-</div>
-<p class="note">این نتیجه تخمینی است و برای خرید نهایی باید اطلاعات روی قوطی رنگ را هم بررسی کنی. محاسبه وزن با فرض تقریبی ۱٫۳ کیلوگرم برای هر لیتر انجام می‌شود. در این نسخه مساحت در و پنجره از مساحت دیوار کم نمی‌شود.</p>
+<section id="requestPanel" class="hidden">
+<label for="targetPhone">شماره فرد دریافت‌کننده (با کد کشور)</label><input id="targetPhone" inputmode="tel" placeholder="مثلاً 98912xxxxxxx">
+<label for="pageUrl">آدرس عمومی این صفحه پس از انتشار روی HTTPS</label><input id="pageUrl" type="url" placeholder="https://example.com/app.html">
+<button id="sendRequest">باز کردن پیامک درخواست</button>
+<p class="note">برنامه پیامک گوشی باز می‌شود و متن آماده است؛ خودت باید دکمه ارسال را بزنی. لینک باید روی اینترنت و HTTPS در دسترس فرد باشد.</p>
 </section>
-<footer>محاسبه‌گر رنگ دیوار · قابل اجرا به‌صورت آفلاین در مرورگر</footer>
+<section id="sharePanel" class="hidden">
+<div id="incoming" class="note">اگر از طریق لینک پیامک وارد شده‌ای، می‌توانی با رضایت خودت موقعیت را به درخواست‌کننده بفرستی.</div>
+<label for="requesterPhone">شماره درخواست‌کننده برای ارسال پاسخ پیامکی</label><input id="requesterPhone" inputmode="tel" placeholder="مثلاً 98912xxxxxxx">
+<button id="getLocation">موافقم؛ موقعیت خودم را بگیر</button>
+<div id="shareStatus" class="status" aria-live="polite"></div>
+<a id="sendReply" class="action hidden">باز کردن پیامک پاسخ با لینک نقشه</a>
+<button id="decline" class="secondary" type="button">مخالفم</button>
+</section></section>
+<section class="card"><b>محدودیت مهم</b><p class="note">این نسخه بدون سرور کار می‌کند: درخواست و پاسخ با برنامه پیامک خود گوشی فرستاده می‌شوند و ارسال نهایی با خود کاربر است. موقعیت فقط پس از زدن دکمه موافقت و تأیید اجازه GPS گرفته می‌شود. این نسخه اعلان خودکار، پاسخ خودکار یا ردیابی زنده ندارد. برای GPS، صفحه باید با HTTPS باز شود.</p></section>
 </main>
-<div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-let report='';
-function fmt(n){return n.toLocaleString('fa-IR',{maximumFractionDigits:2});}
-function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100);}
-function calculate(){
- const length=Number($('length').value),height=Number($('height').value),count=Number($('count').value),coats=Number($('coats').value),coverage=Number($('coverage').value);
- if(![length,height,count].every(Number.isFinite)||length<=0||height<=0||count<=0||!Number.isInteger(count)){notify('لطفاً اندازه‌ها و تعداد دیوارها را درست وارد کن.');return;}
- const area=length*height*count,paintArea=area*coats,liters=paintArea/coverage,extra=liters*1.1,kg=liters*1.3;
- $('liters').textContent=fmt(liters)+' لیتر';$('withExtra').textContent=fmt(extra)+' لیتر';
- $('area').textContent=fmt(area)+' m²';$('paintArea').textContent=fmt(paintArea)+' m²';$('kg').textContent=fmt(kg)+' کیلوگرم';$('coverageOut').textContent=fmt(coverage)+' m²/L';
- report=`گزارش محاسبه رنگ دیوار\nطول هر دیوار: ${fmt(length)} متر\nارتفاع: ${fmt(height)} متر\nتعداد دیوارها: ${fmt(count)}\nتعداد دست رنگ: ${fmt(coats)}\nمساحت کل: ${fmt(area)} مترمربع\nمساحت با احتساب دست‌ها: ${fmt(paintArea)} مترمربع\nرنگ موردنیاز: ${fmt(liters)} لیتر\nمقدار پیشنهادی با ۱۰٪ اضافه: ${fmt(extra)} لیتر\nوزن تقریبی: ${fmt(kg)} کیلوگرم`;
- $('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-$('calc').addEventListener('click',calculate);
-$('copy').addEventListener('click',async()=>{if(!report)return;try{await navigator.clipboard.writeText(report);notify('گزارش کپی شد.');}catch(e){notify('امکان کپی خودکار وجود ندارد.');}});
-$('share').addEventListener('click',async()=>{if(!report)return;if(navigator.share){try{await navigator.share({title:'گزارش رنگ دیوار',text:report});}catch(e){}}else{try{await navigator.clipboard.writeText(report);notify('گزارش کپی شد تا ارسالش کنی.');}catch(e){notify('اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.');}}});
-</script>
-</body>
-</html>
+function digits(s){return s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'').replace(/^00/,'')}
+function smsLink(phone,body){return 'sms:'+phone+'?body='+encodeURIComponent(body)}
+function tab(which){['info','request','share'].forEach(x=>{$(x+'Panel').classList.toggle('hidden',x!==which);$(x+'Tab').classList.toggle('active',x===which)})}
+$('infoTab').onclick=()=>tab('info');$('requestTab').onclick=()=>tab('request');$('shareTab').onclick=()=>tab('share');
+const ops={'0910':'همراه اول','0911':'همراه اول','0912':'همراه اول','0913':'همراه اول','0914':'همراه اول','0915':'همراه اول','0916':'همراه اول','0917':'همراه اول','0918':'همراه اول','0919':'همراه اول','0990':'همراه اول','0991':'همراه اول','0992':'همراه اول','0993':'همراه اول','0930':'ایرانسل','0933':'ایرانسل','0935':'ایرانسل','0936':'ایرانسل','0937':'ایرانسل','0938':'ایرانسل','0939':'ایرانسل','0901':'ایرانسل','0902':'ایرانسل','0903':'ایرانسل','0904':'ایرانسل','0905':'ایرانسل','0920':'رایتل','0921':'رایتل','0922':'رایتل','0923':'رایتل'};
+$('check').onclick=()=>{let n=digits($('phone').value);if(n.startsWith('98'))n='0'+n.slice(2);let country=n.startsWith('09')?'ایران':'نامشخص';let type=/^09\d{9}$/.test(n)?'موبایل':(/^0\d{9,10}$/.test(n)?'احتمالاً ثابت':'قالب نامشخص');let op=ops[n.slice(0,4)]||'نامشخص / قابل تأیید نیست';let data=[['شماره',n||'—'],['کشور',country],['نوع شماره',type],['اپراتور احتمالی',op],['موقعیت فعلی','قابل استخراج نیست'],['نام صاحب شماره','قابل استخراج نیست']];$('infoResult').innerHTML='';data.forEach(([a,b])=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;d.append(s,v);$('infoResult').append(d)})};
+$('sendRequest').onclick=()=>{let p=digits($('targetPhone').value),u=$('pageUrl').value.trim();if(p.length<8){alert('شماره را با کد کشور وارد کن.');return}try{let x=new URL(u);if(x.protocol!=='https:')throw 0}catch(e){alert('آدرس کامل HTTPS صفحه را وارد کن.');return}let link=new URL(u);link.searchParams.set('replyTo',digits('')); // cleared below; requester's number is entered by receiver if needed
+let msg='درخواست اشتراک موقعیت مکانی: اگر مایل هستی، این لینک را باز کن و در صورت موافقت، دکمه دریافت موقعیت را بزن: '+u;
+location.href=smsLink(p,msg)};
+const params=new URLSearchParams(location.search);const replyTo=params.get('replyTo');if(replyTo)$('requesterPhone').value=replyTo;
+$('getLocation').onclick=()=>{let p=digits($('requesterPhone').value);if(p.length<8){alert('شماره درخواست‌کننده را وارد کن تا پاسخ پیامکی به او برود.');return}if(!navigator.geolocation){$('shareStatus').textContent='مرورگر از GPS پشتیبانی نمی‌کند.';return}$('shareStatus').textContent='در انتظار اجازه GPS...';$('sendReply').classList.add('hidden');navigator.geolocation.getCurrentPosition(pos=>{let map='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;$('shareStatus').textContent='موقعیت دریافت شد. با زدن دکمه زیر، لینک نقشه را خودت با پیامک ارسال می‌کنی.';$('sendReply').href=smsLink(p,'موقعیت اشتراک‌گذاری‌شده با رضایت: '+map);$('sendReply').classList.remove('hidden')},err=>{$('shareStatus').textContent=err.code===1?'اجازه موقعیت داده نشد.':'موقعیت دریافت نشد؛ GPS و اتصال را بررسی کن.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+$('decline').onclick=()=>{$('shareStatus').textContent='درخواست رد شد. هیچ موقعیتی دریافت یا ارسال نشد.';$('sendReply').classList.add('hidden')};
+</script></body></html>
